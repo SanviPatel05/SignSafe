@@ -1,0 +1,117 @@
+{% extends "auditor/base.html" %}
+{% load static %}
+{% block title %}{{ report.title }} | SignSafe{% endblock %}
+{% block content %}
+<section class="card summary {% if report.safety_score >= 75 %}safe{% elif report.safety_score >= 50 %}caution{% else %}red-flag{% endif %}">
+  <div>
+    <h1>{{ report.title }}</h1>
+    <span class="tag">{{ report.get_doc_type_display }}</span>
+    <span class="muted mono">{{ report.created_at|date:"d M Y, H:i" }}</span>
+    <div class="score">{{ report.safety_score }}<small> /100 Safety Score</small></div>
+    <div class="bar" aria-hidden="true"><span style="width: {{ report.safety_score }}%"></span></div>
+    <div class="counts">
+      <span class="pill red-flag">Red Flags {{ report.red_flag_count }}</span>
+      <span class="pill caution">Cautions {{ report.caution_count }}</span>
+      <span class="pill safe">Safe {{ report.safe_count }}</span>
+    </div>
+    <p class="muted">{{ report.executive_summary }}</p>
+  </div>
+  <img class="chart" src="{% static chart_path %}" alt="Clause counts: {{ report.safe_count }} safe, {{ report.caution_count }} caution, {{ report.red_flag_count }} red flag">
+</section>
+
+<div class="filters" role="group" aria-label="Filter clauses">
+  <button type="button" data-filter="all" aria-pressed="true">All</button>
+  <button type="button" data-filter="red-flag" aria-pressed="false">Red Flag</button>
+  <button type="button" data-filter="caution" aria-pressed="false">Caution</button>
+  <button type="button" data-filter="safe" aria-pressed="false">Safe</button>
+</div>
+
+<div class="workspace">
+  <div class="stack">
+    <h2>Clauses</h2>
+    {% for finding in findings %}
+    <article class="card clause {{ finding.risk_level|slugify }}" data-risk="{{ finding.risk_level|slugify }}">
+      <header>
+        <strong>Clause {{ finding.clause_index }}</strong>
+        <span class="pill">{{ finding.risk_level }}</span>
+      </header>
+      <blockquote>{{ finding.original_text }}</blockquote>
+      <div class="chips">
+        {% for value in finding.extracted_signals.amounts %}<span class="tag">{{ value }}</span>{% endfor %}
+        {% for value in finding.extracted_signals.durations %}<span class="tag">{{ value }}</span>{% endfor %}
+        {% for entity in finding.extracted_signals.entities %}<span class="tag" title="{{ entity.label }}">{{ entity.text }}</span>{% endfor %}
+      </div>
+      {% if finding.plain_explanation %}
+      <h3>What it means</h3>
+      <p>{{ finding.plain_explanation }}</p>
+      {% endif %}
+      {% if finding.suggested_rewrite %}
+      <h3>Suggested rewrite</h3>
+      <p class="rewrite">{{ finding.suggested_rewrite }}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+    <p class="muted" id="no-match" hidden>No clauses in this category.</p>
+  </div>
+
+  <aside class="stack side">
+    <section class="card">
+      <h2>Negotiation Email Draft</h2>
+      {% if report.email_body %}
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" value="{{ report.email_subject }}">
+      <label for="body">Message</label>
+      <textarea id="body" rows="14">{{ report.email_body }}</textarea>
+      <button type="button" class="btn full" id="copy">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5h8v8H5zM3 11V3h8"/></svg>
+        <span aria-live="polite">Copy Email</span>
+      </button>
+      <p class="muted">Read it through before sending. Edits are not saved.</p>
+      {% else %}
+      <p class="muted">No changes were suggested, so there is no draft.</p>
+      {% endif %}
+    </section>
+    {% if report.preview_image %}
+    <section class="card">
+      <h2>Scanned preview</h2>
+      <img class="preview" src="{{ report.preview_image.url }}" alt="Cleaned scan of the uploaded document">
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const filters = document.querySelectorAll("[data-filter]");
+  const clauses = document.querySelectorAll("[data-risk]");
+
+  filters.forEach(button => button.addEventListener("click", () => {
+    const wanted = button.dataset.filter;
+    let visible = 0;
+    filters.forEach(item => item.setAttribute("aria-pressed", item === button));
+    clauses.forEach(clause => {
+      clause.hidden = wanted !== "all" && clause.dataset.risk !== wanted;
+      if (!clause.hidden) visible++;
+    });
+    document.getElementById("no-match").hidden = visible > 0;
+  }));
+
+  const copy = document.getElementById("copy");
+  let timer;
+  copy?.addEventListener("click", async () => {
+    const body = document.getElementById("body");
+    const text = `Subject: ${document.getElementById("subject").value}\n\n${body.value}`;
+    const label = copy.querySelector("span");
+    try {
+      await navigator.clipboard.writeText(text);
+      label.textContent = "Copied";
+    } catch {
+      // Clipboard access needs HTTPS or localhost.
+      body.select();
+      label.textContent = "Press Ctrl+C to copy";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => label.textContent = "Copy Email", 2000);
+  });
+</script>
+{% endblock %}

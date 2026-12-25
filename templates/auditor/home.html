@@ -1,0 +1,83 @@
+{% extends "auditor/base.html" %}
+{% block title %}New audit | SignSafe{% endblock %}
+{% block content %}
+<h1>Audit an agreement</h1>
+<p class="muted">Check offer letters, NDAs, freelance contracts and rental agreements for terms worth questioning.</p>
+<div class="home">
+  <form class="card audit-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label class="drop" id="drop">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V3M5 6l3-3 3 3M3 11v2h10v-2"/></svg>
+      <strong id="file-name">Drop a file here or click to browse</strong>
+      <span class="muted">PDF, TXT, JPG or PNG, up to 10 MB</span>
+      <input type="file" name="document" id="document" accept=".pdf,.txt,.jpg,.jpeg,.png" required>
+    </label>
+    <label for="doc_type">Document type</label>
+    <select name="doc_type" id="doc_type" required>
+      {% for value, label in doc_types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+    </select>
+    <label for="title">Title (optional)</label>
+    <input type="text" name="title" id="title" maxlength="200">
+    <button class="btn full" type="submit">Audit document</button>
+    <p class="muted">When Gemini is enabled, document content is sent to Google for analysis.</p>
+  </form>
+
+  <div class="stack">
+    <form class="card audit-form" method="post">
+      {% csrf_token %}
+      <h2>Quick test samples</h2>
+      <button class="btn quiet sample" type="submit" name="sample" value="internship">Internship offer with risky terms</button>
+      <button class="btn quiet sample" type="submit" name="sample" value="rental">PG rental agreement</button>
+      <button class="btn quiet sample" type="submit" name="sample" value="freelance">Balanced freelance contract</button>
+    </form>
+    <section class="card">
+      <h2>Recent audits</h2>
+      <ul class="recent">
+        {% for report in recent_reports %}
+        <li>
+          <a href="{% url 'report_detail' report.id %}">{{ report.title }}</a>
+          <span class="pill mono {% if report.safety_score >= 75 %}safe{% elif report.safety_score >= 50 %}caution{% else %}red-flag{% endif %}">{{ report.safety_score }}</span>
+        </li>
+        {% empty %}
+        <li class="muted">No audits yet. Run a sample to see a report.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const drop = document.getElementById("drop");
+  const input = document.getElementById("document");
+  const fileName = document.getElementById("file-name");
+  const showName = () => { if (input.files[0]) fileName.textContent = input.files[0].name; };
+
+  input.addEventListener("change", showName);
+  ["dragenter", "dragover"].forEach(type => drop.addEventListener(type, event => {
+    event.preventDefault();
+    drop.classList.add("over");
+  }));
+  ["dragleave", "drop"].forEach(type => drop.addEventListener(type, event => {
+    event.preventDefault();
+    drop.classList.remove("over");
+  }));
+  drop.addEventListener("drop", event => {
+    if (!event.dataTransfer.files.length) return;
+    input.files = event.dataTransfer.files;
+    showName();
+  });
+  // Stop a missed drop from navigating away to the file.
+  ["dragover", "drop"].forEach(type => window.addEventListener(type, event => event.preventDefault()));
+
+  document.querySelectorAll(".audit-form").forEach(form => form.addEventListener("submit", event => {
+    const button = event.submitter || form.querySelector("[type=submit]");
+    // Deferred so the clicked button's name and value are still submitted.
+    setTimeout(() => {
+      button.textContent = "Analyzing clauses...";
+      document.querySelectorAll(".audit-form .btn").forEach(item => item.disabled = true);
+    });
+  }));
+  window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
+</script>
+{% endblock %}

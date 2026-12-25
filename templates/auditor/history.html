@@ -1,0 +1,44 @@
+{% extends "auditor/base.html" %}
+{% block title %}Audit history | SignSafe{% endblock %}
+{% block content %}
+<h1>Audit History</h1>
+<form class="toolbar" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="Search by title" aria-label="Search by title">
+  <select name="doc_type" aria-label="Document type">
+    <option value="">All document types</option>
+    {% for value, label in doc_types %}<option value="{{ value }}" {% if value == selected_type %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="btn" type="submit">Apply</button>
+</form>
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Type</th><th>Score</th><th>Date</th><th><span class="muted">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      {% for report in reports %}
+      <tr>
+        <td class="title">{{ report.title }}</td>
+        <td><span class="tag">{{ report.get_doc_type_display }}</span></td>
+        <td><span class="pill mono {% if report.safety_score >= 75 %}safe{% elif report.safety_score >= 50 %}caution{% else %}red-flag{% endif %}">{{ report.safety_score }}</span></td>
+        <td class="mono">{{ report.created_at|date:"d M Y" }}</td>
+        <td>
+          <div class="actions">
+            <a href="{% url 'report_detail' report.id %}">View</a>
+            <form method="post" action="{% url 'delete_report' report.id %}" onsubmit="return confirm('Delete this report? This cannot be undone.');">
+              {% csrf_token %}
+              <button class="btn quiet" type="submit">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.5 9.5h6l.5-9.5"/></svg>
+                Delete
+              </button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="muted">No audits match. Clear the filters or <a href="{% url 'home' %}">audit a document</a>.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

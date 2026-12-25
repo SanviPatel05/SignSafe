@@ -1,0 +1,151 @@
+clause,category,risk_level
+"The intern shall serve a minimum of two years or pay Rs. 1,00,000 as liquidated damages.",Bond & Penalty,Red Flag
+"Original degree certificates will be retained by the company until the 3-year bond period ends.",Bond & Penalty,Red Flag
+"Resignation within 24 months requires repayment of INR 2,50,000 irrespective of training received.",Bond & Penalty,Red Flag
+"The employee must furnish a blank signed cheque as security against early exit.",Bond & Penalty,Red Flag
+"A penalty of three months gross salary applies to any breach, as decided solely by the employer.",Bond & Penalty,Red Flag
+"If you leave within 12 months, the joining bonus shall be recovered on a pro-rata basis.",Bond & Penalty,Caution
+"Employees sponsored for certification must remain for 12 months or refund the actual course fee.",Bond & Penalty,Caution
+"A service agreement of one year applies, with recovery of documented training costs on early exit.",Bond & Penalty,Caution
+"Relocation expenses are recoverable if the employee resigns within six months of transfer.",Bond & Penalty,Caution
+"Late submission of exit documents may attract an administrative fee of Rs. 5,000.",Bond & Penalty,Caution
+"This offer carries no service bond or minimum commitment period.",Bond & Penalty,Safe
+"No penalty is payable if the intern discontinues after giving written notice.",Bond & Penalty,Safe
+"Training provided by the company is free of cost and creates no repayment obligation.",Bond & Penalty,Safe
+"Original documents are verified at joining and returned to the candidate the same day.",Bond & Penalty,Safe
+"The joining bonus is non-recoverable once the employee completes the first month.",Bond & Penalty,Safe
+"The employee must serve 180 days notice, while the company may terminate with 7 days notice.",Notice Period,Red Flag
+"The company may refuse to accept a resignation until a replacement is found, without time limit.",Notice Period,Red Flag
+"Failure to serve full notice results in forfeiture of all pending salary and experience letter.",Notice Period,Red Flag
+"Notice buyout is not permitted and relieving letters will be withheld for any shortfall.",Notice Period,Red Flag
+"The intern cannot resign during the internship under any circumstances.",Notice Period,Red Flag
+"The notice period after confirmation is 90 days for either party.",Notice Period,Caution
+"The company may, at its discretion, accept salary in lieu of an unserved notice period.",Notice Period,Caution
+"Leave cannot be adjusted against the notice period without management approval.",Notice Period,Caution
+"The notice period may be extended by 30 days to complete a project handover.",Notice Period,Caution
+"Employees must give 60 days notice, and the company will give 30 days notice.",Notice Period,Caution
+"Either party may end this agreement by giving 30 days written notice.",Notice Period,Safe
+"During probation, the notice period is 15 days for both the employer and the employee.",Notice Period,Safe
+"The employee may pay basic salary in lieu of any unserved notice days.",Notice Period,Safe
+"Earned leave may be adjusted against the notice period on request.",Notice Period,Safe
+"A relieving letter will be issued within 15 days of the last working day.",Notice Period,Safe
+"The employee shall not work for any competitor anywhere in the world for three years after leaving.",Non-Compete,Red Flag
+"For 24 months after exit, you will not join any company in the software industry.",Non-Compete,Red Flag
+"Breach of the post-employment non-compete attracts damages of Rs. 10,00,000.",Non-Compete,Red Flag
+"The intern must not accept employment with any client of the company for five years.",Non-Compete,Red Flag
+"You may not start any business of any kind for two years after termination.",Non-Compete,Red Flag
+"The employee shall not solicit company clients for 12 months after separation.",Non-Compete,Caution
+"Outside freelance work requires prior written approval from the reporting manager.",Non-Compete,Caution
+"For six months after exit, you will not join a direct competitor in the same city.",Non-Compete,Caution
+"The employee agrees not to recruit former colleagues for one year after leaving.",Non-Compete,Caution
+"Dual employment is prohibited during the term of this contract.",Non-Compete,Caution
+"There are no restrictions on your choice of employer after the internship ends.",Non-Compete,Safe
+"Restrictions on competing work apply only during the period of employment with paid salary.",Non-Compete,Safe
+"Students may continue academic projects and open source contributions during the internship.",Non-Compete,Safe
+"Freelancing outside office hours is allowed if it does not involve company clients.",Non-Compete,Safe
+"After separation the employee is free to work in the same industry.",Non-Compete,Safe
+"All inventions made by the employee, including personal projects on own time, belong to the company.",IP Ownership,Red Flag
+"The intern assigns all rights in any work created before or during the internship to the company.",IP Ownership,Red Flag
+"Any idea conceived within two years after leaving shall be the exclusive property of the employer.",IP Ownership,Red Flag
+"The employee irrevocably waives all moral rights and claims over side projects and personal code.",IP Ownership,Red Flag
+"Your existing GitHub repositories shall be deemed company property upon joining.",IP Ownership,Red Flag
+"Work related to the company business, even if done outside office hours, is owned by the company.",IP Ownership,Caution
+"Employees must disclose all personal inventions so the company can assess ownership.",IP Ownership,Caution
+"Prior inventions not listed in Annexure B may be presumed to be company work.",IP Ownership,Caution
+"Interns may not showcase any project work in portfolios without written consent.",IP Ownership,Caution
+"The company receives a royalty-free licence to any pre-existing tools you use in deliverables.",IP Ownership,Caution
+"Work product created during working hours using company resources is owned by the company.",IP Ownership,Safe
+"Personal projects built on your own time and equipment remain your property.",IP Ownership,Safe
+"Pre-existing intellectual property listed by the employee stays with the employee.",IP Ownership,Safe
+"Open source contributions unrelated to company business remain owned by the contributor.",IP Ownership,Safe
+"The intern may describe non-confidential project work in a resume and interviews.",IP Ownership,Safe
+"This is an unpaid internship with mandatory full-time work for six months.",Compensation,Red Flag
+"The candidate must pay a registration fee of Rs. 15,000 before receiving the offer letter.",Compensation,Red Flag
+"Salary for the first two months is held back and forfeited if the employee resigns within a year.",Compensation,Red Flag
+"The company may reduce salary at any time without prior notice or consent.",Compensation,Red Flag
+"Stipend is payable only if the management is satisfied, at its sole discretion, after completion.",Compensation,Red Flag
+"Variable pay of up to 30 percent depends on individual and company performance.",Compensation,Caution
+"The CTC includes employer PF contribution, gratuity and insurance premium.",Compensation,Caution
+"Salary revision is at the discretion of management and is not guaranteed.",Compensation,Caution
+"Stipend may be adjusted based on monthly attendance and task completion.",Compensation,Caution
+"The performance bonus is paid only to employees on the rolls on the payout date.",Compensation,Caution
+"A monthly stipend of Rs. 20,000 will be credited by the 7th of the following month.",Compensation,Safe
+"Salary will be paid monthly after statutory deductions, with a detailed payslip.",Compensation,Safe
+"Approved business travel expenses will be reimbursed within 30 days.",Compensation,Safe
+"Full and final settlement will be completed within 45 days of separation.",Compensation,Safe
+"Provident fund and gratuity will be provided as per applicable law.",Compensation,Safe
+"The entire security deposit is forfeited if the tenant vacates before 11 months for any reason.",Deposit & Rent,Red Flag
+"The owner may deduct any amount from the deposit without providing bills or reasons.",Deposit & Rent,Red Flag
+"Rent may be increased at any time at the sole discretion of the landlord.",Deposit & Rent,Red Flag
+"The security deposit of Rs. 50,000 is non-refundable.",Deposit & Rent,Red Flag
+"The owner may lock the room and seize belongings if rent is delayed by three days.",Deposit & Rent,Red Flag
+"One month rent will be deducted from the deposit towards painting and cleaning charges.",Deposit & Rent,Caution
+"A lock-in period of six months applies to the tenant.",Deposit & Rent,Caution
+"Late payment of rent attracts a fine of Rs. 100 per day after the fifth of the month.",Deposit & Rent,Caution
+"Rent shall increase by 10 percent on each renewal of this agreement.",Deposit & Rent,Caution
+"The deposit will be refunded within 60 days after the premises are vacated.",Deposit & Rent,Caution
+"The deposit is fully refundable within 7 days of vacating, less documented damages.",Deposit & Rent,Safe
+"Normal wear and tear shall not be deducted from the security deposit.",Deposit & Rent,Safe
+"Monthly rent of Rs. 8,500 is payable by the 5th, and a receipt will be issued.",Deposit & Rent,Safe
+"Rent shall remain unchanged for the 11-month term of this agreement.",Deposit & Rent,Safe
+"Electricity charges are billed at actuals as per the meter reading.",Deposit & Rent,Safe
+"The company may terminate employment at any time without notice, reason or compensation.",Termination,Red Flag
+"The landlord may evict the occupant immediately without prior intimation.",Termination,Red Flag
+"Upon termination, all unpaid salary and benefits shall stand forfeited.",Termination,Red Flag
+"The employer's decision to terminate is final and cannot be challenged in any court.",Termination,Red Flag
+"The internship may be cancelled at any moment and no stipend will be paid for work done.",Termination,Red Flag
+"During probation the company may terminate services with 24 hours notice.",Termination,Caution
+"Unsatisfactory background verification may lead to withdrawal of this offer.",Termination,Caution
+"Absence for three consecutive days without information may be treated as voluntary abandonment.",Termination,Caution
+"Probation may be extended at management discretion before confirmation.",Termination,Caution
+"The company may terminate for poor performance after one written warning.",Termination,Caution
+"Termination for misconduct will follow a fair inquiry where the employee may respond.",Termination,Safe
+"Either party may terminate this agreement with one month written notice.",Termination,Safe
+"On termination, salary earned up to the last working day will be paid in full.",Termination,Safe
+"The owner shall give 30 days written notice before asking the tenant to vacate.",Termination,Safe
+"An internship certificate will be issued for the period actually served.",Termination,Safe
+"The employee shall pay Rs. 25,00,000 for any disclosure, whether or not any loss occurs.",Confidentiality,Red Flag
+"Confidential information includes all general skills and knowledge the employee gains, forever.",Confidentiality,Red Flag
+"The company may inspect your personal phone and private accounts at any time without consent.",Confidentiality,Red Flag
+"You must not report any workplace issue or company practice to any authority.",Confidentiality,Red Flag
+"The recipient bears unlimited liability and indemnifies the company for any alleged leak.",Confidentiality,Red Flag
+"Confidentiality obligations continue indefinitely after the end of employment.",Confidentiality,Caution
+"All information shared in any form shall be treated as confidential, whether marked or not.",Confidentiality,Caution
+"Social media posts mentioning the company require prior approval.",Confidentiality,Caution
+"Company devices and email may be monitored for security purposes.",Confidentiality,Caution
+"The terms of your salary must be kept strictly confidential from colleagues.",Confidentiality,Caution
+"Both parties shall protect confidential information for two years after disclosure.",Confidentiality,Safe
+"Information already public or independently developed is not considered confidential.",Confidentiality,Safe
+"Disclosure required by law or court order shall not be a breach of this agreement.",Confidentiality,Safe
+"The employee shall return company laptops and documents on the last working day.",Confidentiality,Safe
+"Personal data collected will be used only for employment and statutory purposes.",Confidentiality,Safe
+"Employees are expected to work 14 hours a day, six days a week, with no overtime pay.",Working Hours,Red Flag
+"Weekend and holiday work is compulsory and shall not be compensated.",Working Hours,Red Flag
+"The intern must be available 24 hours a day including public holidays.",Working Hours,Red Flag
+"No leave of any kind is permitted during the first year of service.",Working Hours,Red Flag
+"Overtime is mandatory as directed and is deemed included in the fixed salary without limit.",Working Hours,Red Flag
+"Working hours may extend beyond regular timings based on project requirements.",Working Hours,Caution
+"Employees may be required to work rotational night shifts.",Working Hours,Caution
+"Saturdays may be declared working days during release cycles.",Working Hours,Caution
+"Leave requests may be rejected or cancelled based on business needs.",Working Hours,Caution
+"PG residents must return by 10 PM unless prior permission is taken.",Working Hours,Caution
+"Regular working hours are 9 hours a day, Monday to Friday, including a lunch break.",Working Hours,Safe
+"Work beyond 48 hours a week will be paid at the applicable overtime rate.",Working Hours,Safe
+"Employees are entitled to 18 days of paid leave per calendar year.",Working Hours,Safe
+"Compensatory leave will be granted for any work performed on a public holiday.",Working Hours,Safe
+"Interns will receive leave for university examinations on prior intimation.",Working Hours,Safe
+"The company may change any term of this agreement at any time without informing the employee.",General,Red Flag
+"The signatory waives all rights to approach any court or labour authority.",General,Red Flag
+"All disputes shall be decided by an arbitrator chosen solely by the company, at your cost.",General,Red Flag
+"The employee indemnifies the employer against all losses, including those caused by the employer.",General,Red Flag
+"The owner may enter the tenant's room at any time without permission or notice.",General,Red Flag
+"Company policies, as amended from time to time, shall be binding on you.",General,Caution
+"You may be transferred to any location in India as business requires.",General,Caution
+"Any dispute shall be subject to the exclusive jurisdiction of courts in Bengaluru.",General,Caution
+"Your role and responsibilities may be changed at the discretion of management.",General,Caution
+"Guests are not allowed to stay overnight without the consent of the owner.",General,Caution
+"This agreement is governed by the laws of India.",General,Safe
+"Any amendment to this agreement must be in writing and signed by both parties.",General,Safe
+"Disputes will first be resolved through mutual discussion in good faith.",General,Safe
+"You will report to the engineering manager at our Ahmedabad office.",General,Safe
+"Both parties will receive a signed copy of this agreement.",General,Safe
