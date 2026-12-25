@@ -82,7 +82,8 @@ Model saved to C:\Users\a\OneDrive\Desktop\SignSafe\ml\clause_risk_model.pkl
 ### Local (Python 3.12, Windows PowerShell)
 
 ```powershell
-git clone <your-repo-url> signsafe
+git clone https://signsafe-5oem.onrender.com/ signsafe
+**Live Demo:** https://signsafe-5oem.onrender.com *(hosted on Render free tier; first load may take ~60s to wake up)*
 cd signsafe
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
