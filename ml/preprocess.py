@@ -6,9 +6,8 @@ from pathlib import Path
 
 import joblib
 import nltk
-from nltk import RegexpParser, ne_chunk, pos_tag
+from nltk import RegexpParser, pos_tag
 from nltk.tokenize import sent_tokenize, word_tokenize
-from nltk.tree import Tree
 
 MODEL_PATH = Path(__file__).resolve().parent / "clause_risk_model.pkl"
 MIN_CLAUSE_LENGTH = 25
@@ -16,8 +15,6 @@ MIN_CLAUSE_LENGTH = 25
 NLTK_RESOURCES = {
     "punkt_tab": "tokenizers/punkt_tab",
     "averaged_perceptron_tagger_eng": "taggers/averaged_perceptron_tagger_eng",
-    "maxent_ne_chunker_tab": "chunkers/maxent_ne_chunker_tab",
-    "words": "corpora/words",
 }
 
 LIST_MARKER = re.compile(
@@ -44,6 +41,7 @@ GRAMMAR = r"""
                 {<VBZ|VBP><TO><VB>}
 """
 CHUNKER = RegexpParser(GRAMMAR)
+ENTITY_CHUNKER = RegexpParser(r"ENTITY: {<NNP|NNPS>+}")
 
 
 @lru_cache(maxsize=1)
@@ -103,11 +101,14 @@ def extract_clause_signals(clause: str) -> dict:
     ensure_nltk_resources()
     tagged = pos_tag(word_tokenize(clause))
 
-    entities = [
-        {"text": " ".join(word for word, _ in node.leaves()), "label": node.label()}
-        for node in ne_chunk(tagged)
-        if isinstance(node, Tree)
-    ]
+    seen_entities = set()
+    entities = []
+    for subtree in ENTITY_CHUNKER.parse(tagged).subtrees(lambda t: t.label() == "ENTITY"):
+        name = " ".join(word for word, _ in subtree.leaves())
+        if name not in seen_entities:
+            seen_entities.add(name)
+            entities.append({"text": name, "label": "ENTITY"})
+
     obligations = [
         " ".join(word for word, _ in subtree.leaves())
         for subtree in CHUNKER.parse(tagged).subtrees(lambda t: t.label() == "OBLIGATION")
