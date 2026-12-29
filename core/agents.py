@@ -3,6 +3,7 @@
 import json
 import logging
 import re
+import time
 
 from google.genai import types
 from pydantic import BaseModel
@@ -63,24 +64,43 @@ class Email(BaseModel):
     body: str
 
 
-def _ask_gemini(prompt: str, schema):
-    """Return parsed structured output, or None so callers can fall back."""
+def _ask_gemini(prompt: str, schema, retries: int = 3):
+    """Return parsed structured output, retrying transient 503/429 spikes."""
     client = get_client()
     if client is None:
         return None
-    try:
-        response = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=schema,
-            ),
-        )
-        return response.parsed
-    except Exception as exc:  # offline, rate limit, bad key, bad response
-        logger.warning("Gemini request failed: %s", exc)
-        return None
+    for attempt in range(1, retries + 1):
+        try:
+            response = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=schema,
+                ),
+            )
+            if response.parsed is not None:
+                return response.parsed
+            logger.warning("Gemini returned empty parsed response")
+            return None
+        except Exception as exc:  # offline, rate limit, high demand, bad key
+            msg = str(exc)
+            transient = any(
+                code in msg for code in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED")
+            )
+            if transient and attempt < retries:
+                delay = attempt * 2
+                logger.warning(
+                    "Gemini temporary error (attempt %d/%d), retrying in %ds: %s",
+                    attempt,
+                    retries,
+                    delay,
+                    exc,
+                )
+                time.sleep(delay)
+                continue
+            logger.warning("Gemini request failed: %s", exc)
+            return None
 
 
 def _template_review(clause: str) -> dict:
