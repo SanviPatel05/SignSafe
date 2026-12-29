@@ -2,6 +2,8 @@
 
 A Django app that screens internship offers, employment contracts, NDAs and rental/PG agreements for clauses worth questioning before you sign.
 
+**Live Demo:** https://signsafe-5oem.onrender.com *(hosted on Render free tier; first load may take ~60s to wake up)*
+
 ## Problem
 
 Students and early-career hires often sign agreements containing service bonds, forfeitable deposits, one-sided termination or broad IP assignment without noticing. SignSafe splits a document into clauses, labels each one `Safe`, `Caution` or `Red Flag`, explains the flagged ones in plain English and drafts an email asking for changes.
@@ -25,15 +27,15 @@ flowchart TD
     P --> N
     O --> N
     R --> N
-    N[NLTK: sentence split, tokens, POS, NER, chunking] --> M[TF-IDF + Logistic Regression]
-    M --> A[Auditor agent: score, explanations, rewrites]
+    N[NLTK: sentence split, tokens, POS, entity & obligation chunking] --> M[TF-IDF + Logistic Regression]
+    M --> A[Auditor agent: label verification, score, explanations, rewrites]
     A --> G[Negotiator agent: email draft]
     G --> D[Django report + Matplotlib chart]
 ```
 
-The classifier sees only the clause text. The NLTK amounts, durations, entities and obligation phrases are shown in the report but are not model features.
+The classifier sees only the clause text. The NLTK amounts, durations, proper-noun entities and obligation phrases are shown in the report but are not model features. To stay within Render's 512 MB free-tier memory limit, entity extraction uses a lightweight NLTK `RegexpParser` over POS tags instead of the heavier `maxent_ne_chunker` model.
 
-Both agents fall back to rule-based templates if the Gemini key is missing or a request fails. Image uploads are the exception: reading them requires Gemini.
+The Auditor agent verifies flagged clauses with Gemini to reduce false positives from the baseline classifier, retries transient API errors (`503`/`429`), and falls back to rule-based templates if the Gemini key is missing or requests fail. Image uploads are the exception: reading them requires Gemini.
 
 **Safety score:** `100 * 0.85^(red flags) * 0.95^(cautions)`, rounded. It compounds per flag, so a long document cannot dilute a serious clause.
 
@@ -44,7 +46,7 @@ Both agents fall back to rule-based templates if the Gemini key is missing or a 
 | Web | Django 6.1.4, vanilla JS, hand-written CSS, WhiteNoise |
 | Extraction | pdfplumber, OpenCV (headless) |
 | NLP and ML | NLTK, scikit-learn, pandas, Joblib |
-| LLM | Gemini through `google-genai` (default `gemini-2.5-flash`) |
+| LLM | Gemini through `google-genai` (default `gemini-3.5-flash-lite`) |
 | Charts | Matplotlib |
 | Storage | SQLite |
 | Packaging | Docker, Docker Compose, Gunicorn |
@@ -74,7 +76,7 @@ actual Caution      5        2         3
 actual Red Flag     4        0         6
 
 5-fold accuracy: 0.440 +/- 0.071
-Model saved to C:\Users\a\OneDrive\Desktop\SignSafe\ml\clause_risk_model.pkl
+Model saved to ml/clause_risk_model.pkl
 ```
 
 ## Setup
@@ -82,8 +84,7 @@ Model saved to C:\Users\a\OneDrive\Desktop\SignSafe\ml\clause_risk_model.pkl
 ### Local (Python 3.12, Windows PowerShell)
 
 ```powershell
-git clone https://signsafe-5oem.onrender.com/ signsafe
-**Live Demo:** https://signsafe-5oem.onrender.com *(hosted on Render free tier; first load may take ~60s to wake up)*
+git clone [https://github.com/SanviPatel05/SignSafe.git](https://github.com/SanviPatel05/SignSafe.git) signsafe
 cd signsafe
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -99,7 +100,7 @@ A `.env` file is optional for local runs:
 
 ```ini
 GEMINI_API_KEY=your_key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 ### Docker
@@ -147,21 +148,5 @@ The response contains `doc_type`, `summary`, `safety_score`, `counts`, `flagged_
 
 ## Limitations
 
-- **Classifier accuracy is low.** The first baseline on this dataset was about 44% in 5-fold cross-validation, against 33% for random guessing. It has marked a 2-year service bond as safe and a routine rent receipt clause as a red flag.
-- **Small, synthetic data.** It does not reflect the length or drafting style of real contracts.
-- **Negation is weak.** The `english` stop word list drops words such as "no" and "not", which can reverse a clause's meaning.
-- **One clause at a time.** Cross-references, definitions and clauses that are absent are not detected.
-- **English only**, and scanned PDFs without a text layer are rejected.
-- **LLM output can be wrong.** Check explanations and rewrites before relying on them.
-- **Privacy.** With a Gemini key set, document text and images are sent to Google.
-- **No authentication or rate limiting.** Anyone with access can view or delete reports and consume API quota. Do not expose it publicly as is.
-- **Demo-grade file serving.** Django serves uploads and charts itself when `DEBUG=False`.
-
-## Future work
-
-1. Add keyword rules for high-severity patterns (bonds, forfeiture, termination without notice) on top of the model.
-2. Grow the dataset with reviewed, anonymised clauses, then compare stop word settings and linear SVM or embedding-based models. Track Red Flag recall first.
-3. Add user accounts, per-user report access and rate limits.
-4. Run audits in a background worker and move uploads to object storage.
-5. Add OCR for scanned PDFs and support for Indian languages.
-6. Add automated tests and CI.
+- **Classifier accuracy is low.** The baseline ML model scores 44% in 5-fold cross-validation against 33% for random guessing. While the Gemini Auditor agent filters many false positives, the model alone can miss or over-flag clauses.
+- **Small, synthetic data
